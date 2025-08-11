@@ -1,0 +1,16 @@
+<!-- bmiapp/templates/bmiapp/health_form.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BMI Calculator</title>
+</head>
+<body>
+    <h1>BMI Calculator</h1>
+    <form method="POST">
+        {% csrf_token %}
+        <label>Height (cm): <input type="number" name="height" required></label>
+        <label>Weight (kg): <input type="number" name="weight" required></label>
+        <button type="submit">Calculate</button>
+    </form>
+</body>
+</html>

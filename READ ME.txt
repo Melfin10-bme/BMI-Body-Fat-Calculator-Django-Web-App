@@ -1,0 +1,89 @@
+BMI & Body Fat Calculator (Django Web App)
+=========================================
+
+Overview
+--------
+A user-friendly web application that calculates Body Mass Index (BMI) and estimates Body Fat Percentage based on user inputs (height, weight, age, and gender).
+
+Key Features
+------------
+- BMI calculation using standard formula (weight/height²)
+- Body fat estimation using Deurenberg Equation
+- Clean, responsive interface with CSS styling
+- Data storage using Django models
+- BMI classification (Underweight/Normal/Overweight/Obese)
+
+Technologies Used
+-----------------
+- Backend: Django (Python)
+- Frontend: HTML5, CSS3
+- Database: SQLite (Django ORM)
+
+Installation Guide
+-----------------
+1. Clone repository:
+   git clone https://github.com/yourusername/bmi-calculator.git
+   cd bmi-calculator
+
+2. Create and activate virtual environment:
+   python -m venv venv
+   # Windows: venv\Scripts\activate
+   # Mac/Linux: source venv/bin/activate
+
+3. Install dependencies:
+   pip install django
+
+4. Set up database:
+   python manage.py migrate
+
+5. Create admin user (optional):
+   python manage.py createsuperuser
+
+6. Run development server:
+   python manage.py runserver
+
+7. Access application:
+   http://127.0.0.1:8000/
+   Admin panel: http://127.0.0.1:8000/admin/
+
+Project Structure
+----------------
+bmi-calculator/
+├── bmiapp/                 # Main application
+│   ├── migrations/         # Database migrations
+│   ├── templates/          # HTML templates
+│   ├── __init__.py
+│   ├── admin.py            # Admin config
+│   ├── apps.py
+│   ├── forms.py            # Form definitions
+│   ├── models.py           # Database models
+│   ├── urls.py             # App URL routes
+│   └── views.py            # Business logic
+├── healthcalculator/       # Project config
+│   ├── settings.py         # Project settings
+│   └── urls.py             # Main URL routes
+└── manage.py               # Django command tool
+
+Troubleshooting
+--------------
+1. TemplateNotFound Error:
+   - Ensure templates are in bmiapp/templates/bmiapp/
+   - Check APP_DIRS: True in settings.py
+
+2. Database Errors:
+   - Run python manage.py makemigrations first
+   - Delete db.sqlite3 and re-run migrations if needed
+
+3. Port Conflicts:
+   python manage.py runserver 8001  # Use alternative port
+
+License
+-------
+MIT License
+
+Future Improvements
+------------------
+- User authentication system
+- Progress tracking charts
+- Deployment to cloud platform
+
